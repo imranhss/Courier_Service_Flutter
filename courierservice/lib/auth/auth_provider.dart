@@ -1,4 +1,5 @@
 import 'package:courierservice/auth/auth_repository.dart';
+import 'package:courierservice/auth/providers.dart';
 import 'package:courierservice/entity/request/LoginRequest.dart';
 import 'package:courierservice/entity/response/LoginResponse.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,6 +17,7 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
 
 
 class AuthController extends StateNotifier<AsyncValue<LoginResponse?>>{
+
   AuthController(this._ref) : super(const AsyncValue.loading()) {
     _restoreSession();
   }
