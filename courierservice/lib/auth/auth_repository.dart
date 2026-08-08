@@ -1,6 +1,8 @@
 
 
+import 'package:courierservice/entity/request/ForgotPasswordRequest.dart';
 import 'package:courierservice/entity/request/LoginRequest.dart';
+import 'package:courierservice/entity/request/ResetPasswordRequest.dart';
 import 'package:courierservice/entity/response/LoginResponse.dart';
 import 'package:courierservice/service/storage_service.dart';
 import 'package:courierservice/util/api_client.dart';
