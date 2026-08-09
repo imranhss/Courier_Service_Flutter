@@ -1,12 +1,8 @@
-
-
-
 import 'package:courierservice/auth/auth_provider.dart';
 import 'package:courierservice/them/app_theme.dart';
 import 'package:courierservice/widget/common_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import '../../util/api_client.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
@@ -14,11 +10,9 @@ class LoginScreen extends ConsumerStatefulWidget {
 
   @override
   ConsumerState<ConsumerStatefulWidget> createState() => _LoginScreenState();
-
 }
 
 class _LoginScreenState extends ConsumerState<LoginScreen> {
-
   final _formKey = GlobalKey<FormState>();
   final _emailCtrl = TextEditingController();
   final _passwordCtrl = TextEditingController();
@@ -27,10 +21,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   bool _loading = false;
   String? _errorMessage;
 
-
   @override
   void dispose() {
-     _emailCtrl.dispose();
+    _emailCtrl.dispose();
     _passwordCtrl.dispose();
     super.dispose();
   }
@@ -59,7 +52,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     }
   }
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -67,7 +59,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 420),
+            constraints: BoxConstraints(maxWidth: 460),
             child: Card(
               clipBehavior: Clip.antiAlias,
               child: Column(
@@ -80,11 +72,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     color: AppTheme.primary,
                     child: const Column(
                       children: [
-                        Icon(Icons.inventory_2_rounded,
-                            color: Colors.white, size: 44),
+                        Icon(
+                          Icons.inventory_2_rounded,
+                          color: Colors.white,
+                          size: 44,
+                        ),
+
                         SizedBox(height: 8),
+
                         Text(
-                          'Courier Management',
+                          "Courier Service",
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: 18,
@@ -93,7 +90,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         ),
                         SizedBox(height: 2),
                         Text(
-                          'Sign in to your account',
+                          "Sign in to your account",
                           style: TextStyle(color: Colors.white70, fontSize: 13),
                         ),
                       ],
@@ -118,11 +115,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               prefixIcon: Icon(Icons.email_outlined),
                               hintText: 'you@example.com',
                             ),
+
                             validator: (v) {
                               if (v == null || v.trim().isEmpty) {
                                 return 'Enter a valid email.';
                               }
-                              if (!v.contains('@')) return 'Enter a valid email.';
+                              if (!v.contains('@'))
+                                return 'Enter a valid email.';
                               return null;
                             },
                           ),
@@ -148,6 +147,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 : null,
                             onFieldSubmitted: (_) => _login(),
                           ),
+
                           Align(
                             alignment: Alignment.centerRight,
                             child: TextButton(
@@ -157,12 +157,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             ),
                           ),
                           const SizedBox(height: 8),
-
                           LoadingButton(
                             label: _loading ? 'Signing in...' : 'Sign In',
                             loading: _loading,
                             icon: Icons.login,
                             onPressed: _login,
+
                           ),
                           const SizedBox(height: 12),
                           TextButton(
@@ -170,6 +170,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 Navigator.of(context).pushNamed('/register'),
                             child: const Text("Don't have an account? Register"),
                           ),
+
                         ],
                       ),
                     ),
@@ -182,5 +183,4 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       ),
     );
   }
-
 }

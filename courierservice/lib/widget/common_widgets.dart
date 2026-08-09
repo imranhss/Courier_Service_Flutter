@@ -13,6 +13,8 @@ class LoadingButton extends StatelessWidget {
     required this.loading,
     required this.onPressed,
     this.icon,
+   
+
   });
 
   final String label;
@@ -20,11 +22,13 @@ class LoadingButton extends StatelessWidget {
   final VoidCallback? onPressed;
   final IconData? icon;
 
+
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       width: double.infinity,
       child: ElevatedButton(
+
         onPressed: loading ? null : onPressed,
         child: loading
             ? const SizedBox(
@@ -43,6 +47,7 @@ class LoadingButton extends StatelessWidget {
               const SizedBox(width: 8),
             ],
             Text(label),
+
           ],
         ),
       ),
@@ -62,9 +67,9 @@ class StatusBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.12),
+        color: color.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: color.withOpacity(0.4)),
+        border: Border.all(color: color.withValues(alpha:0.4)),
       ),
       child: Text(
         ParcelStatusMeta.labelFor(status),
@@ -124,9 +129,9 @@ class ErrorBanner extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppTheme.danger.withOpacity(0.08),
+        color: AppTheme.danger.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppTheme.danger.withOpacity(0.3)),
+        border: Border.all(color: AppTheme.danger.withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [
@@ -151,9 +156,9 @@ class SuccessBanner extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: AppTheme.success.withOpacity(0.08),
+        color: AppTheme.success.withValues(alpha: 0.08),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppTheme.success.withOpacity(0.3)),
+        border: Border.all(color: AppTheme.success.withValues(alpha: 0.3)),
       ),
       child: Row(
         children: [

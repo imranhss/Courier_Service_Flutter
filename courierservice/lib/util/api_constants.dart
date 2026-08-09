@@ -12,7 +12,7 @@ class ApiConstants {
 
   /// Base URL for served images (customer/agent/rider profile photos etc.)
   /// Mirrors Angular's `environment.imgUrl`.
-  static const String imgUrl = 'http://localhost:8085/images/';
+  static const String imgUrl = 'http://10.0.2.2:8085/images/';
 
   // ── Auth ───────────────────────────────────────────────
   static const String login = 'auth/login';
