@@ -6,14 +6,29 @@ class ApiConstants {
 
   ApiConstants._();
 
-  /// Base API URL — same host Angular's `environment.apiUrl` pointed to.
-  /// Example given by the user: http://localhost:8085/api/
-  static const String baseUrl = 'http://localhost:8085/api/';
+  static String get host {
+    if (kIsWeb) {
+      // Flutter Web
+      return 'localhost';
+    }
 
-  /// Base URL for served images (customer/agent/rider profile photos etc.)
-  /// Mirrors Angular's `environment.imgUrl`.
-  static const String imgUrl = 'http://10.0.2.2:8085/images/';
+    switch (defaultTargetPlatform) {
+      case TargetPlatform.android:
+      // Android Emulator
+        return '10.0.2.2';
 
+      case TargetPlatform.iOS:
+      // iOS Simulator
+        return 'localhost';
+
+      default:
+      // Windows / macOS / Linux
+        return 'localhost';
+    }
+  }
+
+  static String get baseUrl => 'http://$host:8085/api/';
+  static String get imgUrl => 'http://$host:8085/images/';
   // ── Auth ───────────────────────────────────────────────
   static const String login = 'auth/login';
   static const String forgotPassword = 'auth/forgot-password';
