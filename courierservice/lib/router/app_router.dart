@@ -9,6 +9,8 @@ import 'package:courierservice/customer/screens/customer_profile_screen.dart';
 import 'package:courierservice/customer/screens/my_parcels_screen.dart';
 import 'package:courierservice/customer/screens/parcel_detail_screen.dart';
 import 'package:courierservice/customer/screens/register_screen.dart';
+import 'package:courierservice/rider/screen/rider_dashboard_screen.dart';
+import 'package:courierservice/rider/screen/rider_deliveries_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -84,6 +86,18 @@ class AppRouter {
           settings: settings,
         );
 
+    // ── Rider (auth-guarded) ─────────────────────────────
+      case '/rider/dashboard':
+        return MaterialPageRoute(
+          builder: (_) => const _RequireAuth(child: RiderDashboardScreen()),
+          settings: settings,
+        );
+      case '/rider/deliveries':
+        return MaterialPageRoute(
+          builder: (_) => const _RequireAuth(child: RiderDeliveriesScreen()),
+          settings: settings,
+        );
+
       case '/':
       default:
         return MaterialPageRoute(
@@ -116,6 +130,7 @@ class RoleRedirectScreen extends ConsumerWidget {
           case 'ADMIN':
           case 'AGENT':
           case 'RIDER':
+            return const RiderDashboardScreen();
           // Not yet implemented in this module pass — see class doc.
             return Scaffold(
               appBar: AppBar(title: Text('${user.role} Dashboard')),

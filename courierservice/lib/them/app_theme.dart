@@ -76,6 +76,8 @@ class AppTheme {
         return info;
       case 'PENDING':
         return secondary;
+      case 'ASSIGNED':
+        return warning;
       default:
         return primary; // PICKED_UP / IN_TRANSIT / AT_HUB
     }

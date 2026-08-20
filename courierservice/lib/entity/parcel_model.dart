@@ -36,8 +36,11 @@ class PaymentMethod {
   static const values = [cash, cod, bkash, nagad, sslcommerz, prepaid];
 }
 
+
+
 class ParcelStatus {
   static const pending = 'PENDING';
+  static const assigned = 'ASSIGNED';
   static const pickedUp = 'PICKED_UP';
   static const inTransit = 'IN_TRANSIT';
   static const outForDelivery = 'OUT_FOR_DELIVERY';
@@ -319,3 +322,31 @@ class ParcelBookRequest {
     'codAmount': codAmount,
   };
 }
+
+/// Mirrors StatusUpdateRequest (Angular) / StatusUpdateRequestDTO (backend).
+class StatusUpdateRequest {
+  StatusUpdateRequest({
+    required this.status,
+    this.note,
+    this.location,
+    this.riderId,
+    this.nextHubPoliceStationId,
+  });
+
+  final String status;
+  final String? note;
+  final String? location;
+  final int? riderId;
+  final int? nextHubPoliceStationId;
+
+  Map<String, dynamic> toJson() => {
+    'status': status,
+    if (note != null && note!.isNotEmpty) 'note': note,
+    if (location != null && location!.isNotEmpty) 'location': location,
+    if (riderId != null) 'riderId': riderId,
+    if (nextHubPoliceStationId != null)
+      'nextHubPoliceStationId': nextHubPoliceStationId,
+  };
+}
+
+

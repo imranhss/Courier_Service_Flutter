@@ -60,5 +60,15 @@ class ApiConstants {
   static String cancelParcel(int id) => 'parcels/$id/cancel';
   static const String calculateCharge = 'parcels/calculate';
 
+  // ── Rider ────────────────────────────────────────────
+  static const String rider = 'rider/';
+  static String riderByUserId(int userId) => 'rider/user/$userId';
+  static String riderById(int id) => 'rider/$id';
+
+  // ── Parcels (rider actions) ─────────────────────────────
+  static String parcelsByRider(int riderId) => 'parcels/rider/$riderId';
+  static String pickupParcel(int id) => 'parcels/$id/pickup';
+  static String updateParcelStatus(int id) => 'parcels/$id/status';
+
 
 }
